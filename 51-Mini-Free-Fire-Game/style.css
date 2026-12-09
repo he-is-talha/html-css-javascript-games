@@ -1,0 +1,217 @@
+
+/* ========================================
+   1. Theme Variables
+======================================== */
+
+:root {
+    --background: #142c25;
+    --surface: #10251d;
+    --primary: #d6ff83;
+    --text: #ffffff;
+    --muted: #c3d8cb;
+    --border: rgba(255, 255, 255, 0.2);
+}
+
+/* ========================================
+   2. Global Styles
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   3. Buttons and Inputs
+======================================== */
+
+button,
+select {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--background);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px #d6ff8340;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   4. Game Dashboard
+======================================== */
+
+.hud {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 14px;
+    background: rgba(16, 37, 29, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+#stats {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ========================================
+   5. Main Menu
+======================================== */
+
+.menu {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(90%, 440px);
+    padding: 32px;
+
+    background: rgba(16, 37, 29, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 20px 80px #0008;
+    text-align: center;
+}
+
+.subtitle {
+    color: var(--primary);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+h1 {
+    margin: 12px 0;
+    font-size: clamp(32px, 7vw, 52px);
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.menu label {
+    display: block;
+    margin: 16px 0 8px;
+}
+
+#ability,
+#start {
+    width: 100%;
+}
+
+#start {
+    margin-top: 20px;
+}
+
+.instructions {
+    font-size: 13px;
+}
+
+/* ========================================
+   6. Mobile Controls
+======================================== */
+
+#touch {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    pointer-events: none;
+}
+
+#touch button {
+    margin: 3px;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.movement-controls {
+    text-align: center;
+}
+
+/* ========================================
+   7. Responsive Design
+======================================== */
+
+@media (pointer: fine) {
+    #touch {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hud {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 10px;
+    }
+
+    .brand {
+        font-size: 12px;
+    }
+
+    .menu {
+        padding: 22px;
+    }
+
+    #touch button {
+        padding: 14px;
+    }
+}
