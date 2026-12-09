@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive 2D survival arena game.">
+
+    <title>Survival Arena</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Game Canvas -->
+    <canvas id="game" aria-label="Survival Arena"></canvas>
+
+    <!-- Game Dashboard -->
+    <header class="hud">
+        <div class="brand">SURVIVAL ARENA</div>
+        <div id="stats"></div>
+        <button id="pause">Pause</button>
+    </header>
+
+    <!-- Main Menu -->
+    <section id="menu" class="menu">
+        <span class="subtitle">ARCADE SURVIVAL</span>
+
+        <h1 id="heading">Into the Wild</h1>
+
+        <p id="message">
+            Collect crystals, avoid roaming bots
+            and stay inside the safe zone.
+        </p>
+
+        <label for="ability">Choose your ability</label>
+
+        <select id="ability">
+            <option value="Shield">Shield</option>
+            <option value="Speed">Super Speed</option>
+        </select>
+
+        <button id="start">Play Now</button>
+
+        <p class="instructions">
+            WASD / Arrow Keys — Move<br>
+            Space — Ability<br>
+            P — Pause
+        </p>
+    </section>
+
+    <!-- Mobile Controls -->
+    <nav id="touch" aria-label="Mobile controls">
+        <div class="movement-controls">
+            <button data-key="ArrowUp" aria-label="Move up">↑</button>
+            <br>
+            <button data-key="ArrowLeft" aria-label="Move left">←</button>
+            <button data-key="ArrowDown" aria-label="Move down">↓</button>
+            <button data-key="ArrowRight" aria-label="Move right">→</button>
+        </div>
+
+        <button id="power">⚡ Ability</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
